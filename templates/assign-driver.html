@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assign car</title>
+    <link rel="stylesheet" href="/static/assignment.css">
+</head>
+<body>
+<div>
+    <form class="form-class" action="/assign-driver"  method="POST">
+        <legend>Add Assignment</legend><br><br>
+        <label>Car available</label><br>
+        <select id="select-car-id" name="car_model" required>
+            
+            <option>select a car </option>
+            {%for car in result%}
+            <option value="{{car[1]}}">
+                {{car[0] }}---{{car[1]}}
+            </option>
+            {% endfor %}
+
+        
+            
+            
+        </select><br><br>
+        
+        <label>Driver</label><br>
+        <select id="select-car-id" name="driver_name" required>
+            <option>Choose a driver</option>
+            {%for drivers in driver_fetched%}
+            <option value="{{drivers[0]}}">
+                {{drivers[1]}}---{{drivers[0]}}
+
+            </option>
+            {% endfor%}
+            
+        </select><br><br>
+
+        <label>Makanga</label><br>
+        <select id="select-car-id" name="makanga_name" required>
+            <option>choose a makanga</option>
+            {% for makangas in fetch_makanga_result %}
+            <option value="{{makangas[0]}}">
+                {{makangas[1]}}---{{makangas[0]}}
+            </option>
+            {% endfor %}
+        </select><br><br>
+
+
+        <label>Start date/time</label><br>
+        <input type="datetime-local" id="select-car-id" name="ass_date" required><br><br>
+
+        <label>Add comment</label><br>
+        <input  id="select-car-id" type="text" name="comment_value"><br><br>
+        
+        <input type="submit" id="button-submit">
+        <input type="reset" id="button-reset">
+    </form>
+</div>    
+ 
+
+
+
+
+</body>
+</html>

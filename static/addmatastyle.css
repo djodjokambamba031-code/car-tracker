@@ -1,0 +1,204 @@
+body{
+    background-color: aliceblue;
+}
+
+.container-actions2{
+    position:relative;
+    bottom: 350px;
+    left: 730px;
+    width: 20%;
+    height: 330px;
+    border-radius: 10px;
+    background-color:#100736;
+    justify-content: center;
+    
+}
+.action-list2{
+    position: absolute;
+    list-style: none;
+    display:block;
+    justify-content: center;
+    gap: 40px;
+
+}
+#adding-mata-id{
+    position: relative;
+    top:500px;
+    background-color:aliceblue;
+    width: 1000px;
+}
+
+.adding-matatu-form{
+    position: relative;
+    color: #FCF1D0;
+    bottom: 350px;
+    left: 50%;
+    width: 60%;
+    height: 330px;
+    border-radius: 10px;
+    background-color:#100736;
+    justify-content: center;
+}
+#input-car-model{
+    position: relative;
+    color: black;
+    top:20px;
+    left: 100px;
+    width: 60%;
+    height: 40px;
+    border-radius: 10px;
+    background-color:white;
+     justify-content: center;
+} 
+#input-car-id{
+    position: relative;
+    color: black;
+    top:40px;
+    left: 100px;
+    width: 60%;
+    height: 40px;
+    border-radius: 10px;
+    background-color:white;
+     justify-content: center;
+} 
+#input-car-capacity{
+    position: relative;
+    color: black;
+    top:60px;
+    left: 100px;
+    width: 60%;
+    height: 40px;
+    border-radius: 10px;
+    background-color:aliceblue;
+    justify-content: center;
+} 
+.button-add-mata{
+    position: relative;
+    top:120px;
+    width:100px;
+    left: 60px;
+
+}
+.buton-reset-mata{
+    position: relative;
+    top:80px;
+    width: 100px;
+    left: 40px;
+}
+
+
+/*DELETING MATATU DESIGN */
+.input-car-delete-class{
+    position: relative;
+    color: black;
+    top:60px;
+    left: 100px;
+    width: 60%;
+    height: 40px;
+    border-radius: 10px;
+    background-color:white;
+     justify-content: center;
+}
+.button-matatu-add{
+    position: relative;
+    top: 100px;
+    width: 100px;
+    left: 400px;
+}
+.button-matatu-reset{
+    position: relative;
+    top: 78px;
+    width: 100px;
+    left: 20px;
+}
+/*DELETEING ROUTE DESIGN */
+.delete-route-class{
+    position: relative;
+    color: black;
+    top:60px;
+    left: 100px;
+    width: 60%;
+    height: 40px;
+    border-radius: 10px;
+    background-color:white;
+    justify-content: center;
+
+}
+.button-delete-route{
+    position: relative;
+    top: 100px;
+    width: 100px;
+    left: 400px;
+}
+/*Add driver design */
+#input-driver-age{
+    position: relative;
+    color: black;
+    top:90px;
+    left: 100px;
+    width: 60%;
+    height: 40px;
+    border-radius: 10px;
+    background-color:aliceblue;
+    justify-content: center;
+
+}
+#id-form-add-driver{
+    position: relative;
+    color: #FCF1D0;
+    bottom: 350px;
+    left: 50%;
+    width: 60%;
+    height: 480px;
+    border-radius: 10px;
+    background-color:#100736;
+    justify-content: center;
+
+}
+#button-add-driver{
+    position: relative;
+    top: 160px;
+    width: 100px;
+    left: 70px;
+}
+#button-reset-driver{
+    position: relative;
+    top: 125px;
+    width: 100px;
+    left: 20px;
+}
+/* delete driver design */
+.id-driver-class{
+    position: relative;
+    color: black;
+    top:120px;
+    left: 100px;
+    width: 60%;
+    height: 40px;
+    border-radius: 10px;
+    background-color:white;
+    justify-content: center;
+}
+.name-driver-class{
+    position: relative;
+    color: black;
+    top:80px;
+    left: 100px;
+    width: 60%;
+    height: 40px;
+    border-radius: 10px;
+    background-color:white;
+    justify-content: center;
+}
+.button-driver-class{
+    position: relative;
+    top: 160px;
+    width: 100px;
+    left: 430px;   
+}
+.button-driver-reset-class{
+    position: relative;
+    top: 137px;
+    width: 100px;
+    left: 40px;
+}

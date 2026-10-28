@@ -1,0 +1,234 @@
+body{
+    position: relative;
+    background-color:aliceblue;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+ul{ 
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap:100px;
+    color:aliceblue;
+}
+.information-item-2{
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap:100px;
+    color:#FCF1D0;
+    gap: 200px;
+}
+.info-item-1{
+    position: relative;
+    background-color: #100736;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    width: 200px;
+    color: aliceblue;
+    text-align: center; 
+}
+.info-item-1:hover{
+    background-color:#100736;
+    color:#FCF1D0;
+    cursor:pointer;
+}
+.nav-info{
+    border: none;
+    text-decoration: none;
+    color: aliceblue;
+    background-color: #010736;
+}
+
+.nav-info:hover{
+    background-color:#22396F;
+    cursor:pointer;
+}
+
+
+nav{position: relative;
+    background-color:#010736;
+    padding: 10px;
+    width: 100%;
+}
+.information{
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 200px;
+    color:#22396F;
+}
+.info-item{
+    background-color: #100736;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    width: 200px;
+    color: aliceblue;
+    text-align: center;
+}
+.info-item:hover{
+    background-color:#100736;
+    color:#FCF1D0;
+    cursor:pointer;
+}
+.container-profile{
+background-color:aliceblue;
+position:relative;
+top:40px;
+width: 40%;
+height: 400px;
+border-radius: 10px;
+color:#FCF1D0;
+}
+.profile-header{
+    position: relative;
+    background-color:#010736;
+    padding: 10px;
+    bottom: 7px;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    color: aliceblue;
+    text-align: center;
+}
+.profile-content{
+    position: relative;
+    padding: 20px;
+    color:aliceblue;
+    background-color:#100736;
+
+}
+.footer-content{
+    position: absolute;
+    width: 100%;
+    top: 900px;
+    background-color:#010736;
+    padding: 10px;
+    color:aliceblue;
+    text-align: center;
+}
+
+
+.action-list{
+    list-style: none;
+    display:block;
+    justify-content: center;
+    gap: 40px;
+
+    
+}
+
+.container-actions{
+    position:relative;
+    bottom: 600px;
+    left: 730px;
+    width: 20%;
+    height: 330px;
+    border-radius: 10px;
+    background-color:#100736;
+    justify-content: center;
+    
+}
+/* a{  position: relative;
+    text-decoration: none;
+    color: #FCF1D0;
+    
+} */
+#add-matatu-id{
+    position: relative;
+    text-decoration: none;
+    color: aliceblue;
+    background-color: #010736;  
+}
+#add-matatu-id:hover{
+    background-color: #22396F;
+    cursor: pointer;
+}
+
+
+#delete-matatu-id{
+    position: relative;
+    text-decoration: none;
+    color: aliceblue;
+    top: 5px; 
+}
+#add-makanga-id{
+    position: relative;
+    text-decoration: none;
+    color: aliceblue; 
+    top: 65px;
+}
+#delete-makanga-id{
+    position: relative;
+    text-decoration: none;
+    color: aliceblue; 
+    top: 80px;
+}
+#add-drivers-id{
+    position: relative;
+    text-decoration: none;
+    color: aliceblue; 
+    top: 40px;
+}
+#delete-drivers-id{
+    position: relative;
+    text-decoration: none;
+    color: aliceblue; 
+    top: 55px;
+}
+#add-routes-id{
+    position: relative;
+    text-decoration: none;
+    color:aliceblue; 
+    top: 10px;
+}
+#delete-routes-id{
+    position: relative;
+    text-decoration: none;
+    color: aliceblue;
+    top: 15px;
+}
+#add-financials-id{
+    position: relative;
+    text-decoration: none;
+    color:aliceblue ; 
+    top: 30px;
+}
+#add-drivers-id{
+    position: relative;
+    text-decoration: none;
+    color: aliceblue; 
+}
+#delete-drivers-id{
+    position: relative;
+    text-decoration: none;
+    color: aliceblue; 
+    
+}
+.action-item:hover{
+    background-color:#22396F;
+    cursor:pointer;
+}
+
+
+#actions-div{
+    display:none;
+}
+#actions-div.show{
+    display:block;
+}
+ /* .adding-mata-class{
+    position: relative;
+    color: #FCF1D0;
+    bottom: 600px;
+    left: 730px;
+    width: 20%;
+    height: 330px;
+    border-radius: 10px;
+    justify-content: center;
+} */
+
+/* ADding matatu form style*/

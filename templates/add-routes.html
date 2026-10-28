@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add routes</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/addmatastyle.css">
+</head>
+<body>
+     <nav>
+        <div class="nav-bar">
+            <ul>
+                <li ><b>Matatu-Tracs</b></li>
+                <li ><a href="http://127.0.0.1:5500/templates/main.html" class="nav-info">Dashboard</a></li>
+                <li ><button class="nav-info">Financials ⏷</button></li>
+                <li ><button class="nav-info" id="actions-button" onclick="toggleActions()">Actions ⏷</button></li>
+                <li ><button class="nav-info">car help ⏷ </button></li>
+                <li><button class="nav-info">Logout ⏻</button></li>
+                <li><button class="nav-info">⏾</button></li>
+            </ul>
+        </div>
+    </nav>
+
+
+
+    <div id="adding-mata-id">
+        <form class="adding-matatu-form" action="#" method="post">
+            <legend style="color: aliceblue;">Route details</legend>
+                <input id="input-car-model" type="text" name="route_destination" placeholder="From ....to ?" required><br><br>
+    
+                <input id="input-car-id" type="text" name="route_id" placeholder="Enter route ID" required><br><br>
+    
+                <input id="input-car-capacity" type="number" name="route_fare" placeholder="Enter fare in ksh" required>
+                <button type="submit" class="button-add-mata">ADD</button><br>
+                <button type="reset" class="buton-reset-mata"> Reset</button>
+          
+        </form>
+    </div>
+    <div class="container-actions2" id="actions-div">
+        <ul class="action-list2">
+            <li ><a class="action-item" id="add-matatu-id"       href="http://127.0.0.1:5500/templates/add-matatu.html"> ➤ Add Matatus</a></li>
+            <li ><a class="action-item" id="delete-matatu-id"    href="http://127.0.0.1:5500/templates/delete-matatu.html"> ➤ Delete Matatus</a></li>
+            <li ><a class="action-item" id="add-routes-id"       href="http://127.0.0.1:5500/templates/add-routes.html"> ➤ Add Routes</a></li>
+            <li ><a class="action-item" id="delete-routes-id"    href="http://127.0.0.1:5500/templates/delete-route.html"> ➤ Delete Routes</a></li>
+            <li ><a class="action-item" id="add-financials-id"   href="http://127.0.0.1:5500/templates/assign-driver.html"> ➤ Assign driver </a></li>
+            <li ><a class="action-item" id="add-drivers-id"      href="http://127.0.0.1:5500/templates/add-drivers.html"> ➤ Add Drivers</a></li>
+            <li ><a class="action-item" id="delete-drivers-id"   href="http://127.0.0.1:5500/templates/delete-driver.html"> ➤ Delete Drivers</a></li>
+            <li ><a class="action-item" id="add-makanga-id"      href="http://127.0.0.1:5500/templates/add-makanga.html"> ➤ Add Makanga</a></li>
+            <li ><a class="action-item" id="delete-makanga-id"   href="http://127.0.0.1:5500/templates/delete-makanga.html"> ➤ Delete Makanga</a></li>
+        </ul>
+</div>
+<script>
+
+    function toggleActions() {
+        let actionsDiv=document.getElementById("actions-div");
+        actionsDiv.classList.toggle("show");
+        }
+</script>
+
+ <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 Matatu-Tracs. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

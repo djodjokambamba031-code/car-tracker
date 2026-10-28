@@ -1,0 +1,26 @@
+.form-class{
+    position: relative;
+    width: 50%;
+    height: 600px;
+    background-color: aliceblue;
+    left: 20%;
+}
+#select-car-id{
+    position: relative;
+    width: 95%;
+    height: 50px;
+}
+#button-submit{
+    position: relative;
+    color: aliceblue;
+    background-color: #100736;
+    left: 80%;
+
+}
+#button-reset{
+    position: relative;
+    color: aliceblue;
+    background-color: #100736;
+    left: 57%;
+
+}

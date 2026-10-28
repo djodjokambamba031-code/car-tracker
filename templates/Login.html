@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body style="background-color: linear-gradient(135deg, #4CAF50, #81C784);">
+
+
+
+    <form action="/login" method="POST" style="position: relative; width: 500px; height: 400px; margin-top: 50px; left: 30%; background-color: #f9f9f9; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
+        <div class="form-group">
+            <b><h3 style="position: relative; left: 26%; color: #333;">Matatu Tracker</h3></b>
+            
+           <b><label style="position: relative; left: 15%; top: 88px;">ID</label></b>
+            <input type="text" class="form-control" name="User_id" style="position: relative; width: 300px; margin-bottom: 10px;left: 15%; border: 1px solid #ccc; border-radius: 4px; padding: 8px; top: 90px;">
+        </div>
+        <div class="form-group">
+            <b><label style="position: relative; left: 15%; top: 98px;">password</label></b>    
+            <input type="password" class="form-control" name="User_passwd" style="position: relative; width: 300px; margin-bottom: 10px;left: 15%; border: 1px solid #ccc; border-radius: 4px; padding: 8px; top: 100px;">
+            <p style="color: red;position: absolute; top: 90px;left:30%;">{{message}}</p>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 300px; left: 15%; position: relative; top: 120px;"> Login</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>matatu tracks</title>
+    <link rel="stylesheet" href="/static/style.css">
+   </head>
+<body>
+    <nav>
+        <div class="nav-bar">
+            <ul>
+                <li ><b>Matatu-Tracs</b></li>
+                <li ><a href="http://127.0.0.1:5500/templates/main.html" class="nav-info">Dashboard</a></li>
+                <li ><button class="nav-info">Financials ⏷</button></li>
+                <li ><button class="nav-info" id="actions-button" onclick="toggleActions()">Actions ⏷</button></li>
+                <li ><button class="nav-info">car help ⏷ </button></li>
+                <li><button class="nav-info">Logout ⏻</button></li>
+                <li><button class="nav-info">⏾</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section>
+        <div>
+            <ul class="information">
+                <li class="info-item"><div>Total Drivers :<b>{{total_driver}}</b></div></li>
+                <li class="info-item"><div>Total Matatus: {{result_cars}}</div></li>
+                <li class="info-item"><div>Total Makanga: {{result_makanga}}</div></li>
+            </ul>
+        <div>
+            <ul class="information-item-2">
+                <li  class="info-item-1"><div>Total Routes: {{route_result}}</div></li>
+                <li class="info-item-1"><div>Total Financials</div></li>
+                <li class="info-item-1"><div>Total Users: </div></li>
+            </ul>  
+        </div>
+        </div>
+    </section>
+    <aside>
+        <div class="container-profile">
+            <div class="profile-header"><p><b>User Profile</b></p></div>
+            <div class="profile-content">
+                <p><b>Name: </b>{{user_name}}</p><br>
+                <p><b>Identification: </b>{{user_id}}</p>
+                <p><b>Contact: </b>{{user_contact}}</p>
+                <p><b>Role: </b>{{user_role}}</p>
+            </div>
+        </div>
+    </aside>
+
+
+<!-- Actions list -->
+
+<div class="container-actions" id="actions-div">
+    <ul class="action-list">
+        <li ><a class="action-item" id="add-matatu-id"       href="{{url_for('add_matatu')}}"> ➤ Add Matatus</a></li>
+        <li ><a class="action-item" id="delete-matatu-id"    href="{{url_for('delete_matatu')}}"> ➤ Delete Matatus</a></li>
+        
+        <li ><a class="action-item" id="add-routes-id"       href="{{url_for('add_route')}}"> ➤ Add Routes</a></li>
+        <li ><a class="action-item" id="delete-routes-id"    href="{{url_for('delete_route')}}"> ➤ Delete Routes</a></li>
+        
+        <li ><a class="action-item" id="add-financials-id"   href="{{url_for('assign')}}"> ➤ Assign driver </a></li>
+        <li ><a class="action-item" id="add-drivers-id"      href="{{url_for('add_drivers')}}"> ➤ Add Drivers</a></li>
+        <li ><a class="action-item" id="delete-drivers-id"   href="{{url_for('delete_driver')}}"> ➤ Delete Drivers</a></li>
+        
+        <li ><a class="action-item" id="add-makanga-id"      href="{{url_for('add_makanga')}}"> ➤ Add Makanga</a></li>
+        <li ><a class="action-item" id="delete-makanga-id"   href="{{url_for('delete_makanga')}}"> ➤ Delete Makanga</a></li>
+        </ul>
+</div>
+
+
+
+
+
+
+<script>
+    function toggleActions() {
+        let actionsDiv=document.getElementById("actions-div");
+        actionsDiv.classList.toggle("show");
+        }
+
+
+</script>
+
+
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 Matatu-Tracs. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+
+
+
+</body>
+</html>
