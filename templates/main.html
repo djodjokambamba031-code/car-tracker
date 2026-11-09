@@ -11,7 +11,7 @@
             <ul>
                 <li ><b>Matatu-Tracs</b></li>
                 <li ><a href="http://127.0.0.1:5500/templates/main.html" class="nav-info">Dashboard</a></li>
-                <li ><button class="nav-info">Financials ⏷</button></li>
+                <li ><button class="nav-info" onclick="finance()" >Financials ⏷</button></li>
                 <li ><button class="nav-info" id="actions-button" onclick="toggleActions()">Actions ⏷</button></li>
                 <li ><button class="nav-info">car help ⏷ </button></li>
                 <li><button class="nav-info">Logout ⏻</button></li>
@@ -68,6 +68,15 @@
         </ul>
 </div>
 
+<div  class="finance-div" id="finance-div">
+    <ul class="finance-list" id="finance-list" >
+        <li ><a  class="revenu-class"      href="{{url_for('revenu')}}"> ➤ Daily record transaction</a></li>
+        <li ><a  class="expense-class"      href="{{url_for('expense')}}"> ➤ Daily expense</a></li>
+        <li ><a    class="spreed-class"    href="{{url_for('sheet')}}"> ➤See Spreed sheet </a></li>
+        
+    </ul>
+</div>
+
 
 
 
@@ -78,11 +87,14 @@
         let actionsDiv=document.getElementById("actions-div");
         actionsDiv.classList.toggle("show");
         }
+    function finance(){
+        let financeDiv=document.getElementById("finance-div");
+        financeDiv.classList.toggle("show")
+    }
+
 
 
 </script>
-
-
 
     <footer>
         <div class="footer-content">

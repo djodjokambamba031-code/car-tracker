@@ -36,6 +36,7 @@ ul{
     color:#FCF1D0;
     cursor:pointer;
 }
+
 .nav-info{
     border: none;
     text-decoration: none;
@@ -213,7 +214,7 @@ color:#FCF1D0;
     cursor:pointer;
 }
 
-
+/* Javascript */
 #actions-div{
     display:none;
 }
@@ -232,3 +233,97 @@ color:#FCF1D0;
 } */
 
 /* ADding matatu form style*/
+.finance-div{
+    position:fixed;
+    bottom: 320px;
+    left: 400px;
+    width: 20%;
+    height: 330px;
+    border-radius: 10px;
+    background-color:#100736;
+    justify-content: center;
+
+}
+/* js */
+#finance-div{
+    display: none;
+}
+
+#finance-div.show{
+    display: block;
+}
+
+
+
+.finance-list{
+    position: relative;
+    list-style-type: none;
+    display:block;
+    justify-content: center;
+    gap: 40px;
+    
+}
+
+.revenu-class{
+    position: relative;
+    list-style: none;
+    color: aliceblue;
+    top:30px;
+    text-decoration: none;
+   
+}
+.revenu-class:hover{
+    background-color: #22396F;
+}
+
+.expense-class{
+    position: relative;
+    top:40px;
+    text-decoration: none;
+    color: aliceblue;
+}
+.expense-class:hover{
+    background-color: #22396F;
+}
+
+.spreed-class{
+    position: relative;
+    top:50px;
+    text-decoration: none;
+    color: aliceblue;
+}
+.spreed-class:hover{
+    background-color: #22396F;
+}
+
+.Balance-class{
+    position: relative;
+    top:60px;
+    text-decoration: none;
+    color: aliceblue;
+}
+.Balance-class:hover{
+    background-color: #22396F;
+}
+
+/*Spreed sheet  style */
+.spreed-class-div{
+    position: relative;
+    background-color:aliceblue;
+    width: 80%;
+    height: 500px;
+    top: 50px;
+    left: 200px;
+    
+}
+table,tr,th{
+    border: 1px solid black;
+    border-collapse: collapse;
+}
+.table-class{
+    position: relative;
+    left: 80px;
+    height: 200px;
+    top: 20px;
+    width: 80%;
+}

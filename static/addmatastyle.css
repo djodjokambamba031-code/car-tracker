@@ -3,13 +3,13 @@ body{
 }
 
 .container-actions2{
-    position:relative;
-    bottom: 350px;
+    position:fixed;
+    bottom: 320px;
     left: 730px;
     width: 20%;
     height: 330px;
     border-radius: 10px;
-    background-color:#100736;
+    background-color:#100736; 
     justify-content: center;
     
 }
@@ -34,7 +34,7 @@ body{
     bottom: 350px;
     left: 50%;
     width: 60%;
-    height: 330px;
+    height: 450px;
     border-radius: 10px;
     background-color:#100736;
     justify-content: center;
@@ -201,4 +201,16 @@ body{
     top: 137px;
     width: 100px;
     left: 40px;
+}
+.revenu-expense-input{
+    position: relative;
+    color: black;
+    top:30px;
+    left: 100px;
+    width: 60%;
+    height: 40px;
+    border-radius: 10px;
+    background-color:white;
+    justify-content: center;
+
 }

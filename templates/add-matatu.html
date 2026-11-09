@@ -22,7 +22,7 @@
         </div>
     </nav>
 
-
+    <h1 style="color: red;position: fixed;left: 40%;">{{result}}</h1>
 
     <div id="adding-mata-id">
         <form class="adding-matatu-form" action="/add-matatu" method="POST">
@@ -50,12 +50,26 @@
             <li ><a class="action-item" id="delete-makanga-id"   href="http://127.0.0.1:5500/templates/delete-makanga.html"> ➤ Delete Makanga</a></li>
         </ul>
 </div>
+<div  class="finance-div" id="finance-div">
+    <ul class="finance-list" id="finance-list" >
+        <li ><a  class="revenu-class"      href="#"> ➤ Daily record transaction</a></li>
+        <li ><a  class="expense-class"      href="{{url_for('expense')}}"> ➤ Daily expense</a></li>
+        <li ><a    class="spreed-class"    href="#"> ➤ Spreed sheet </a></li>
+       
+    </ul>
+</div>
+
 <script>
 
     function toggleActions() {
         let actionsDiv=document.getElementById("actions-div");
         actionsDiv.classList.toggle("show");
         }
+    function finance(){
+        let financeDiv=document.getElementById("finance-div");
+        financeDiv.classList.toggle("show")
+    }
+
 </script>
 
  <footer>
