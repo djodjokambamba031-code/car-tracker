@@ -346,21 +346,20 @@ def sheet():
         item=y[3]
         total_sum+=item
     net_benefit=total_sum-expense_sum
-    # print(revenu_result)
-    # for x in revenu_result:
-    #     dates=[x[1]]
-    #     print(x)
-    # # date=revenu_result[1]
-    # driver=revenu_result[][2]
-    # amount=revenu_result[3]
-    # catego=revenu_result[4]
-    # descri=revenu_result[5]
-    # status=revenu_result[6]
+    if net_benefit<2000:
+        import smtplib
+        admin_email="djodjokambamba031@gmail.com"
+        my_email="cartracking500@gmail.com"
+        app_passwd="ublm vadh whvr foyc"
+        connection=smtplib.SMTP("smtp.gmail.com")
+        connection.starttls()
+        connection.login(user=my_email,password=app_passwd)
+        connection.sendmail(from_addr=my_email,to_addrs=admin_email,msg=f"Good morning dear Admin your business expense have increased significntly and is {net_benefit} ksh ,identfy the possible causes and take necessary actions")
     return render_template("spreed-sheet.html" ,rev_res=revenu_result,revenu=total_sum,expense_sum=expense_sum,net_benefit=net_benefit)
 
 
 
-    
+##### Alert User admin when thry exceed their budget and predict a risk of failing
 
 
 
