@@ -69,7 +69,19 @@ def login():
                 
             
             elif x[1]==id_ and passwd==x[6] and x[5]=="driver":
-               return render_template("delete-driver.html")
+                from datetime import datetime
+                now=datetime.now()
+                formatted=now.strftime("%Y-%m-%d %H:%M:%S")
+                print(formatted)
+                trip_cursor=mydb.cursor()
+                trip_sql=f"SELECT * FROM assigments WHERE id_driver='{id_}' AND DATE(assig_date)=CURDATE() "
+                
+                trip_cursor.execute(trip_sql)
+                trip_result=trip_cursor.fetchall()
+                print(trip_result)
+                   
+                return render_template("driver_view.html",driver_id=x[1],role=x[5],name=x[2],phone=x[3],trip_result=trip_result)
+            
             elif x[1]==id_ and passwd==x[6] and x[5]=="makanga":
                return render_template("delete-makanga.html")
         else :
@@ -91,9 +103,9 @@ def add_drivers():
 
 
         mycursor_driver=mydb.cursor()
-
-        sql_driver="INSERT INTO users(id, name,contact,age,role,passwords) VALUES(%s,%s,%s,%s,%s,%s)"
-        val=(driver_id_ ,driver_name_, driver_contact_ ,driver_age_ ,driver_role_,driver_passwd)
+        status="available"
+        sql_driver="INSERT INTO users(id, name,contact,age,role,passwords,status) VALUES(%s,%s,%s,%s,%s,%s,%s)"
+        val=(driver_id_ ,driver_name_, driver_contact_ ,driver_age_ ,driver_role_,driver_passwd,status)
         mycursor_driver.execute(sql_driver,val)
         mydb.commit()
         mycursor_driver.close()
@@ -123,11 +135,11 @@ def add_makanga():
         makanga_age=request.form.get("makanga_age")
         makanga_role=request.form.get("makanga_role")
         makanga_passwd=request.form.get("makanga_passwd")
-        
+        status="available"
 
         mycursor_makanga=mydb.cursor()
-        makanga_sql="INSERT INTO users(id, name,contact,age,role,passwords) VALUES(%s,%s,%s,%s,%s,%s)"
-        val=(makanga_id,makanga_name,makanga_contact,makanga_age,makanga_role,makanga_passwd)
+        makanga_sql="INSERT INTO users(id, name,contact,age,role,passwords,status) VALUES(%s,%s,%s,%s,%s,%s,%s)"
+        val=(makanga_id,makanga_name,makanga_contact,makanga_age,makanga_role,makanga_passwd,status)
         mycursor_makanga.execute(makanga_sql,val)
         mydb.commit()
         
@@ -157,6 +169,7 @@ def add_matatu():
         car_model=request.form.get("car_model")
         car_reg_number=request.form.get("car_reg_number")
         car_capacity=request.form.get("car_capacity")
+        status="available"
         result_cursor=mydb.cursor()
         sql_res="SELECT * FROM cars"
         result_cursor.execute(sql_res)
@@ -165,8 +178,8 @@ def add_matatu():
         try:       
 
             mycursor_car=mydb.cursor()
-            car_sql="INSERT INTO cars(model,id,capacity) VALUES(%s,%s,%s)"
-            val=(car_model,car_reg_number,car_capacity)
+            car_sql="INSERT INTO cars(model,id,capacity,status) VALUES(%s,%s,%s,%s)"
+            val=(car_model,car_reg_number,car_capacity,status)
             mycursor_car.execute(car_sql,val)
             mydb.commit()
             mycursor_car.close()
@@ -232,22 +245,23 @@ def delete_route():
 @app.route("/assign-driver",methods=["GET","POST"])
 def assign():
     ###select car
+    message="available"
     mycursor_assign=mydb.cursor()
-    assign_sql="SELECT model,id,capacity FROM cars WHERE status is NULL"
+    assign_sql=f"SELECT model,id,capacity FROM cars WHERE status='{message}'"
     mycursor_assign.execute(assign_sql)
     assign_result=mycursor_assign.fetchall()
-    as_dr=assign_result[0],assign_result[1]
+    # as_dr=assign_result[0],assign_result[1]
     
     ##select driver
     mycursor_assign_driver=mydb.cursor()
-    fetch_driver="SELECT id,name,contact,age FROM users WHERE role='driver' AND  status is NULL "
+    fetch_driver=f"SELECT id,name,contact,age FROM users WHERE role='driver' AND  status='{message}' "
     mycursor_assign_driver.execute(fetch_driver)
     fetch_driver_result=mycursor_assign_driver.fetchall()
 
 
     ###seleect makanga
     mycursor_makanga=mydb.cursor()
-    fetch_makanga="SELECT id,name,contact,age FROM users WHERE role='makanga' AND status is NULL"
+    fetch_makanga=f"SELECT id,name,contact,age FROM users WHERE role='makanga' AND status='{message}'"
     mycursor_makanga.execute(fetch_makanga)
     fetch_makanga_result=mycursor_makanga.fetchall()
     
@@ -287,7 +301,7 @@ def assign():
               
 
 
-    return render_template("assign-driver.html",result=as_dr,driver_fetched=fetch_driver_result,fetch_makanga_result=fetch_makanga_result)
+    return render_template("assign-driver.html",result=assign_result,driver_fetched=fetch_driver_result,fetch_makanga_result=fetch_makanga_result)
 
 
 @app.route("/revenu-record",methods=['GET','POST'])
@@ -298,13 +312,31 @@ def revenu():
         categories=request.form.get("revenu-categ")
         descrption=request.form.get("revenu-desc")
         driver_id=request.form.get("revenu-driver-id")
+        car_id=request.form.get("car_id_revenu")
+        conductor_id=request.form.get("cond_id_revenu")
         status="revenu"
+
     
         revenu_cursor=mydb.cursor()
         revenu_sql="INSERT INTO transactions_revenu(dates,driver,amount,categories,descrption,statu) VALUES(%s,%s,%s,%s,%s,%s)"
         val=(dates,driver_id,amount,categories,descrption,status)
         revenu_cursor.execute(revenu_sql,val)
         mydb.commit()
+
+        revenu_cursor=mydb.cursor()
+        inact_sql=f"UPDATE users SET status='available' WHERE id='{driver_id}'"
+        revenu_cursor.execute(inact_sql)
+        mydb.commit()
+
+        revenu_cursor=mydb.cursor()
+        car_inact_sql=f"UPDATE cars SET status='available' WHERE id='{car_id}'"
+        revenu_cursor.execute(car_inact_sql)
+        mydb.commit()
+        revenu_cursor=mydb.cursor()
+        condu_inact_sql=f"UPDATE users SET status='available' WHERE id='{conductor_id}'" 
+        revenu_cursor.execute(condu_inact_sql)
+        mydb.commit()
+
 
     return render_template("revenu.html")
 

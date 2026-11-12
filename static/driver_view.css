@@ -1,0 +1,92 @@
+.nav-bar-welcome{
+    position: relative;
+    background-color:#1E90FF;
+    width: 100%;
+    text-align: center;
+}
+body{
+ background-color:  #B0C4DE;  
+}
+.informations{
+    position: relative;
+    width: 100%;
+    height: 200px;
+    background-color:#B0C4DE;
+    display: flex;
+    gap: 200px;
+}
+.driven-bus-class{
+    position: relative;
+    background-color:#1E90FF;
+    width: 20%;
+    height: 120px;
+    border: 2px solid #1E90FF;
+    border-radius: 12px;
+    
+    
+
+}
+.benefit{
+    position: relative;
+    background-color: #1E90FF;
+    width: 20%;
+    height: 120px;
+    border: 2px solid #1E90FF;
+    border-radius: 12px;
+      
+}
+.today-route{
+    position: relative;
+    background-color: #1E90FF;
+    width: 20%;
+    height: 120px;
+    border: 2px solid #1E90FF;
+    border-radius: 12px;
+    
+}
+section{
+    position: relative;
+    background-color:  #1E90FF;
+    width: 40%;
+    height: 320px;
+    border: 2px solid #1E90FF;
+    border-radius: 12px; 
+}
+.Assigned{
+    position: relative;
+    padding: 30px;
+    margin: 30px;
+    background-color: #B0C4DE;
+    height: 130px;
+    border: 2px solid #B0C4DE;
+    border-radius: 12px;
+
+}
+aside{
+    position: relative;
+    background-color: #1E90FF;
+    width: 40%;
+    height: 320px;
+    border: 2px solid #1E90FF ;
+    border-radius: 12px;
+    left: 60%;
+    bottom: 325px;
+}
+.user-profile{
+    position: relative;
+    padding: 30px;
+    margin: 30px;
+    background-color: #B0C4DE;
+    height: 130px;
+    border: 2px solid #B0C4DE;
+    border-radius: 12px;
+
+
+}
+footer{
+    position: relative;
+    width: 100%;
+    background-color: #1E90FF;
+    height: 110px;
+    text-align: center;
+}

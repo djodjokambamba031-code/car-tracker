@@ -31,10 +31,10 @@ body{
 .adding-matatu-form{
     position: relative;
     color: #FCF1D0;
-    bottom: 350px;
+    bottom: 400px;
     left: 50%;
     width: 60%;
-    height: 450px;
+    height: 550px;
     border-radius: 10px;
     background-color:#100736;
     justify-content: center;
@@ -213,4 +213,15 @@ body{
     background-color:white;
     justify-content: center;
 
+}
+#car_id_for_revenu{
+    position: relative;
+    color: black;
+    top:30px;
+    left: 100px;
+    width: 60%;
+    height: 40px;
+    border-radius: 10px;
+    background-color:white;
+     justify-content: center;
 }
