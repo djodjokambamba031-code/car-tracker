@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/static/driver_view.css">
+</head>
+<body>
+    <nav class="nav-bar-welcome">
+        <h1>Welcome Conductor !</h1>
+        <h3>Here is your activity</h3>
+    </nav>
+    <div class="informations">
+        <div class="driven-bus-class">
+           <h2>🚌</h2>    
+            <h2>Bus conducted : 5</h2>
+        </div>
+        <div class="benefit">
+            <h1>💰</h1>
+            <h2>ksh 2,456</h2>
+        </div>
+        <div class="today-route">
+            <h1>📌</h1>
+            <h2>Galleria  Cuea</h2>
+        </div>
+    </div>
+    <section>
+        <h2>🚌 Informations on your trip</h2>
+        <div class="Assigned">
+            <em><p>Assigned</p></em>
+        {% for n in fast_result %}
+            <p>Car ID :{{n[1]}}</p>
+            <p>Driver :{{n[2]}}</p>
+            <p>Depart Time :{{n[4]}}</p>
+        {% endfor %}
+        </div>
+    </section>
+    <aside>
+        <h2>👨‍🦲  User profile</h2>
+        <div class="user-profile">
+            <p><strong>Name :</strong>{{name}}</p>
+            <p><strong>Driver ID :</strong>{{cond_id}}</p>
+            <p><strong>Phone :</strong>{{phone}}</p>
+            <p><strong>Role</strong> :{{role}}</p>
+            
+
+        </div>
+    </aside>
+    <footer>
+       <h2> &copy; 2024 Matatu-Tracs. All rights reserved.</h2>
+    </footer>
+</body>
+</html>

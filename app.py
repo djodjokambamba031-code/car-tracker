@@ -1,6 +1,7 @@
 from flask import Flask,render_template,url_for,request,redirect,flash
 import mysql.connector
 from mysql.connector import IntegrityError
+from werkzeug.security import generate_password_hash,check_password_hash
 
 
 app=Flask(__name__)
@@ -28,12 +29,14 @@ mycursor.close()
 
 @app.route("/")
 def home():
+    
     return render_template("Login.html")
 
 ###Login part am done
 
 @app.route("/login" ,methods=["GET","POST"])
 def login():
+    
     
     mycursor_total_driver=mydb.cursor()
     sql_total_driver="SELECT COUNT(*) FROM users where role='driver'"
@@ -59,16 +62,18 @@ def login():
         id_=request.form.get("User_id")
         passwd=request.form.get("User_passwd")
     
-    
+#   passwd==x[6]  
 
         for x in myresult:
             z=[x[1]]
             print(x)
-            if x[1]==id_ and passwd==x[6] and x[5]=="admin":
+            
+            if x[1]==id_ and check_password_hash(x[6],passwd) and x[5]=="admin":
+                
                 return render_template("main.html",total_driver=myresult_total_driver[0][0],user_id=x[1],user_name=x[2],user_contact=x[3],user_role=x[5],route_result=route_result[0][0],result_cars=result_cars[0][0],result_makanga=result_makanga[0][0])
                 
             
-            elif x[1]==id_ and passwd==x[6] and x[5]=="driver":
+            elif x[1]==id_ and check_password_hash(x[6],passwd) and x[5]=="driver":
                 from datetime import datetime
                 now=datetime.now()
                 formatted=now.strftime("%Y-%m-%d %H:%M:%S")
@@ -82,8 +87,15 @@ def login():
                    
                 return render_template("driver_view.html",driver_id=x[1],role=x[5],name=x[2],phone=x[3],trip_result=trip_result)
             
-            elif x[1]==id_ and passwd==x[6] and x[5]=="makanga":
-               return render_template("delete-makanga.html")
+            elif x[1]==id_ and check_password_hash(x[6],passwd) and x[5]=="makanga":
+               from datetime import datetime
+               nows=datetime.now()
+               formatteds=nows.strftime("%Y-%m-%d %H:%M:%S")
+               fast_cursor=mydb.cursor()
+               fast_sql=f"SELECT * FROM assigments WHERE id_makanga='{id_}' AND DATE(assig_date)=CURDATE()"
+               fast_cursor.execute(fast_sql)
+               fast_result=fast_cursor.fetchall()
+               return render_template("conductor_view.html",fast_result=fast_result,name=x[2],cond_id=x[1],role=x[5],phone=x[3])
         else :
             return render_template("Login.html",message=message)
     return render_template("Login.html")
@@ -100,12 +112,12 @@ def add_drivers():
         driver_age_=request.form.get("driver_age")
         driver_role_=request.form.get("driver_role")
         driver_passwd=request.form.get("driver_passwd")
-
+        hash_passwd=generate_password_hash(driver_passwd)
 
         mycursor_driver=mydb.cursor()
         status="available"
         sql_driver="INSERT INTO users(id, name,contact,age,role,passwords,status) VALUES(%s,%s,%s,%s,%s,%s,%s)"
-        val=(driver_id_ ,driver_name_, driver_contact_ ,driver_age_ ,driver_role_,driver_passwd,status)
+        val=(driver_id_ ,driver_name_, driver_contact_ ,driver_age_ ,driver_role_,hash_passwd,status)
         mycursor_driver.execute(sql_driver,val)
         mydb.commit()
         mycursor_driver.close()
@@ -135,11 +147,12 @@ def add_makanga():
         makanga_age=request.form.get("makanga_age")
         makanga_role=request.form.get("makanga_role")
         makanga_passwd=request.form.get("makanga_passwd")
+        hash_passwd=generate_password_hash(makanga_passwd)
         status="available"
 
         mycursor_makanga=mydb.cursor()
         makanga_sql="INSERT INTO users(id, name,contact,age,role,passwords,status) VALUES(%s,%s,%s,%s,%s,%s,%s)"
-        val=(makanga_id,makanga_name,makanga_contact,makanga_age,makanga_role,makanga_passwd,status)
+        val=(makanga_id,makanga_name,makanga_contact,makanga_age,makanga_role,hash_passwd,status)
         mycursor_makanga.execute(makanga_sql,val)
         mydb.commit()
         

@@ -2,6 +2,8 @@
     position: relative;
     background-color:#1E90FF;
     width: 100%;
+    bottom: 2px;
+    height: 100px;
     text-align: center;
 }
 body{
@@ -84,9 +86,10 @@ aside{
 
 }
 footer{
-    position: relative;
+    position:fixed;
     width: 100%;
+    top: 670px;
     background-color: #1E90FF;
-    height: 110px;
+    height: 100px;
     text-align: center;
 }
