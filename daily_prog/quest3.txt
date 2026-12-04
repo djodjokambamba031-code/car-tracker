@@ -1,0 +1,7 @@
+good, great, nice, happy, awesome, amazing, fine, cool, wonderful, 
+fantastic, amused, calm, cheerful, confident, content, delighted, 
+determined, ecstatic, energetic, excited, grateful, hopeful, inspired, 
+joyful, jubilant, loving, optimistic, peaceful, playful, pleased, proud,
+refreshed, relaxed, relieved, thankful, blissful, brave, carefree, elated, 
+enthusiastic, euphoric, fulfilled, glad, harmonious, motivated, passionate,
+radiant, satisfied, serene, thrilled

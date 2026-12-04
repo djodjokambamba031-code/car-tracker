@@ -5,7 +5,7 @@ from werkzeug.security import generate_password_hash,check_password_hash
 
 
 app=Flask(__name__)
-app.secret_key="georges 2006"
+
 
 mydb=mysql.connector.connect(
     host="localhost",
@@ -106,12 +106,12 @@ def login():
 @app.route("/add-drivers",methods=["GET","POST"])
 def add_drivers():
     if request.method=="POST":
-        driver_name_=request.form.get("driver_name")
+        driver_name_=request.form.get("driver_name").lower()
         driver_id_=request.form.get("driver_id")
         driver_contact_=request.form.get("driver_contact")
         driver_age_=request.form.get("driver_age")
-        driver_role_=request.form.get("driver_role")
-        driver_passwd=request.form.get("driver_passwd")
+        driver_role_=request.form.get("driver_role").lower()
+        driver_passwd=request.form.get("driver_passwd").lower()
         hash_passwd=generate_password_hash(driver_passwd)
 
         mycursor_driver=mydb.cursor()
@@ -404,7 +404,7 @@ def sheet():
 
 
 
-##### Alert User admin when thry exceed their budget and predict a risk of failing
+##### Alert User admin when they exceed their budget and predict a risk of failing
 
 
 
